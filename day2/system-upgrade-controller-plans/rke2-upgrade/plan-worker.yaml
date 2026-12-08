@@ -11,7 +11,7 @@ spec:
     matchExpressions:
       # will trigger upgrade for any node that does not contain the 'node-role.kubernetes.io/control-plane' label
       - {key: node-role.kubernetes.io/control-plane, operator: NotIn, values: ["true"]}
-      - {key: k8s-upgrade, operator: NotIn, values: ["true"]}
+      - {key: k8s-upgrade, operator: In, values: ["true"]}
   prepare:
     args:
     - prepare
