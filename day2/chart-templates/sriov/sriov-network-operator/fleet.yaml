@@ -1,0 +1,8 @@
+defaultNamespace: sriov-network-operator
+
+helm:
+  releaseName: sriov-network-operator
+  chart: "oci://registry.suse.com/edge/charts/sriov-network-operator"
+  version: "307.1.0+up1.6.0"
+  # custom chart value overrides
+  values: {}

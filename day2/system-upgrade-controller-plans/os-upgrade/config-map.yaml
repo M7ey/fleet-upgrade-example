@@ -1,0 +1,9 @@
+# Configurations for the operating system migration/upgrade workflow
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: os-upgrade-config
+data:
+  EDGE_RELEASE_CPE: "cpe:/o:suse:sles:16:16.0"
+  SL_MICRO_ZYPPER_ID: "SL-Micro"
+  SL_MICRO_VERSION: "6.2"

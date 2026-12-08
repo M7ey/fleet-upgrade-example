@@ -1,0 +1,14 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: os-upgrade-edge-to-3-7
+  namespace: fleet-default
+spec:
+  repo: https://github.com/suse-edge/fleet-examples.git
+  revision: release-3.7.0 # release-26-nov
+  paths:
+    - fleets/day2/system-upgrade-controller-plans/os-upgrade
+  targets:
+    - clusterSelector:
+        matchLabels:
+          management.cattle.io/cluster-display-name: adge-to-be-updated
