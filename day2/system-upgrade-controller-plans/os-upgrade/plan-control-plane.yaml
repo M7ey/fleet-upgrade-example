@@ -12,7 +12,6 @@ spec:
     matchExpressions:
       # will trigger upgrade for any node containing the 'node-role.kubernetes.io/control-plane' label
       - {key: node-role.kubernetes.io/control-plane, operator: In, values: ["true"]}
-      - {key: os-running, operator: In, values: ["outdated"]}
   tolerations:
   - key: "CriticalAddonsOnly"
     operator: "Equal"

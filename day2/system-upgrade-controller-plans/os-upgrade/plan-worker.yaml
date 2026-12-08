@@ -12,7 +12,6 @@ spec:
     matchExpressions:
       # will trigger upgrade for any node that does not contain the 'node-role.kubernetes.io/control-plane' label
       - {key: node-role.kubernetes.io/control-plane, operator: NotIn, values: ["true"]}
-      - {key: os-running, operator: In, values: ["outdated"]}
   serviceAccountName: system-upgrade-controller
   secrets:
     - name: os-upgrade-script
