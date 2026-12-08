@@ -4,10 +4,11 @@ metadata:
   name: os-upgrade-edge-to-3-7
   namespace: fleet-default
 spec:
-  repo: https://github.com/M7ey/fleet-upgrade-example.git 
-#  revision: release-3.7.0 # release-26-nov
-  revision: sl-micro-6.2
+  repo: https://github.com/M7ey/fleet-upgrade-example.git
+  revision: sl-micro-6.2 # release-26-nov
   paths:
-    - fleets/day2/system-upgrade-controller-plans/os-upgrade
+    - day2/system-upgrade-controller-plans/os-upgrade
   targets:
     - clusterSelector:
+        matchLabels:
+          os: outdated

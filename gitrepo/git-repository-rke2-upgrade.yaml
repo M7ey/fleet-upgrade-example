@@ -1,0 +1,16 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: rke2-upgrade-edge
+  namespace: fleet-default
+spec:
+  paused: true
+  repo: https://github.com/M7ey/fleet-upgrade-example.git
+  revision: sl-micro-6.2
+  paths:
+    - day2/system-upgrade-controller-plans/rke2-upgrade
+  targets:
+    - clusterSelector:
+        matchLabels:
+          k8s: outdated
+
