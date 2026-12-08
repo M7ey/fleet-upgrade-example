@@ -1,0 +1,13 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: os-upgrade-edge-to-3-7
+  namespace: fleet-default
+spec:
+  repo: https://github.com/M7ey/fleet-upgrade-example.git 
+#  revision: release-3.7.0 # release-26-nov
+  revision: sl-micro-6.2
+  paths:
+    - fleets/day2/system-upgrade-controller-plans/os-upgrade
+  targets:
+    - clusterSelector:
