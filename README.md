@@ -3,7 +3,7 @@
 Documentation: https://documentation.suse.com/sles/16.1/html/SLES-rmt-installing-configuring/
 ---
 
-## 1. Installer le RMT `[RMT]`
+## 1. Installer le RMT 
 
 ```bash
 zypper in rmt-server ansible-rmt-server
@@ -21,10 +21,9 @@ systemctl enable --now rmt-server-sync.timer rmt-server-mirror.timer
 
 curl -s http://localhost/api/health/status    # {"state":"online"}
 ```
-
 ---
 
-## 2. Refaire la CA et le certificat `[RMT]`
+## 2. Refaire la CA et le certificat 
 
 Le playbook génère une CA **sans nom ni `CA:TRUE`** et un certificat serveur **sans CN/SAN**. Les nœuds refusent les deux (`x509: certificate signed by unknown authority`). Re-signer uniquement le certificat serveur ne suffit pas : **il faut recréer la CA**.
 
@@ -70,7 +69,7 @@ curl -fsS http://localhost/rmt.crt | openssl x509 -noout -subject
 
 ---
 
-## 3. Mirrorer SL Micro 6.1 + 6.2 `[RMT]`
+## 3. Mirrorer SL Micro 6.1 + 6.2 
 
 ```bash
 rmt-cli sync
@@ -83,5 +82,21 @@ du -sh /var/lib/rmt/public/repo/
 ```
 
 
+## 4. Enregistrer un nœud sur le RMT 
 
+```bash
+curl -fsS http://rmt.cosmocilaos.app/rmt.crt -o /etc/pki/trust/anchors/rmt-ca.pem
+update-ca-certificates
+curl -sS -o /dev/null -w '%{http_code}\n' https://rmt.cosmocilaos.app/api/health/status   # 200,
+
+SUSEConnect --cleanup               # si déjà connecté a scc
+transactional-update register --url https://rmt.cosmocilaos.app #
+#ou
+SUSEConnect --url https://rmt.example.com
+#rm -f /root/.docker/config.json      # si deja connecte a scc
+#systemctl restart rke2-server
+
+SUSEConnect -s                       # Registered
+zypper lr -u                         # URLs en https://rmt.cosmocilaos.app/repo/...
+```
 
