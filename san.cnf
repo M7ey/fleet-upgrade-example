@@ -1,0 +1,8 @@
+[req]
+distinguished_name = dn
+req_extensions = ext
+prompt = no
+[dn]
+CN = 192.168.0.48
+[ext]
+subjectAltName = IP:192.168.0.48
