@@ -5,7 +5,7 @@ metadata:
   namespace: fleet-default
 spec:
   repo: https://github.com/M7ey/fleet-upgrade-example.git
-  revision: sl-micro-6.2 # release-26-nov
+  revision: sl-micro-6.1 # release-26-nov
   paths:
     - day2/system-upgrade-controller-plans/os-upgrade
   targets:
