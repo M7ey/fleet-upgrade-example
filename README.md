@@ -67,6 +67,18 @@ sleep 15 && curl -s http://localhost/api/health/status           # {"state":"onl
 curl -fsS http://localhost/rmt.crt | openssl x509 -noout -subject
 ```
 
+# Alternative IP only
+cat > san.cnf <<'EOF'
+[req]
+distinguished_name = dn
+req_extensions = ext
+prompt = no
+[dn]
+CN = 192.168.0.48
+[ext]
+subjectAltName = IP:192.168.0.48
+EOF
+
 ---
 
 ## 3. Mirrorer SL Micro 6.1 + 6.2 
